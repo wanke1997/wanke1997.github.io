@@ -1,5 +1,17 @@
 # wanke1997.github.io
 
+Source of Ke Wan's personal research homepage. It is a plain static site (hand-written HTML/CSS, no build step), so what is in the repo is exactly what gets served.
+
+| Path | Purpose |
+|---|---|
+| `index.html` | Homepage: bio, profile links (Google Scholar, GitHub, CV), publications |
+| `papers/*.html` | One page per paper, with `citation_*` meta tags so Google Scholar can index it; copy `papers/_template.html` to add a new one |
+| `assets/` | Portrait and hosted paper PDFs |
+| `CV-Ke_Wan.pdf` | CV |
+| `sitemap.xml`, `sitemap-papers.xml`, `robots.txt`, `google*.html` | Search engine / Google Search Console files |
+
+## Hosting
+
 This site is published in two places from the same `main` branch:
 
 | Site | How it updates |
