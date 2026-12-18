@@ -17,19 +17,31 @@ This site is published in two places from the same `main` branch:
 | Site | How it updates |
 |---|---|
 | https://wanke1997.github.io/ (primary) | GitHub Pages, automatically on push |
-| https://cseweb.ucsd.edu/~kewan/ (mirror) | `git pull` on the UCSD VM (see below) |
+| https://cseweb.ucsd.edu/~kewan/ (mirror) | cron `git pull` on the UCSD VM every 5 min (see below) |
 
 All `canonical` links point to `https://wanke1997.github.io/`, so both sites serve identical files. Do not edit files directly on the VM.
 
 ## Deploy to the UCSD VM
 
-After pushing to GitHub:
+No action needed: a cron job on the VM pulls from GitHub every 5 minutes, so the mirror updates within ~5 minutes of a push. Failures (e.g. a non-fast-forward) are appended to `~/.site-autopull.log` on the VM.
+
+To deploy immediately instead (requires the UCSD VPN; SSH port 22 is not reachable from off campus):
 
 ```bash
 ssh ucsd-webpage 'git -C ~/public_html pull --ff-only'
 ```
 
 `ucsd-webpage` is an `~/.ssh/config` alias for `kewan@login.eng.ucsd.edu`. The web server serves `~/public_html` directly, so changes are live as soon as the pull finishes.
+
+### Auto-pull cron and self-healing
+
+The crontab lives on the VM's local disk and is wiped when the OS is reinstalled (as happened on 2026-12-07, which also changed the SSH host keys). `~/.bashrc` (on the NFS home, which survives reinstalls) re-installs the job on any login, including non-interactive `ssh ucsd-webpage '<cmd>'`. It only does this on the host that `login.eng.ucsd.edu` resolves to, and prints nothing. `~/.bash_profile` just sources `~/.bashrc`. So after a reinstall, any single SSH login restores auto-deploy; check with `ssh ucsd-webpage 'crontab -l'`.
+
+The installed job:
+
+```cron
+*/5 * * * * cd ~/public_html && flock -n /tmp/kewan-site.lock git pull -q --ff-only >> ~/.site-autopull.log 2>&1
+```
 
 ### One-time setup (only if `~/public_html` needs to be recreated)
 
