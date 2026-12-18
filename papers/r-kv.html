@@ -288,7 +288,10 @@
         <a href="https://github.com/Zefan-Cai/R-KV/tree/main/vLLM" target="_blank" rel="noopener noreferrer">vLLM</a>
         and
         <a href="https://github.com/Zefan-Cai/R-KV/tree/main/SGLang" target="_blank" rel="noopener noreferrer">SGLang</a>,
-        together with an LMCache-compatible integration example. These implementations
+        and R-KV is now part of LMCache’s official
+        <a href="https://github.com/LMCache/LMCache/tree/dev/examples/token_dropping" target="_blank" rel="noopener noreferrer">token-dropping examples</a>,
+        which use the LMCache SDK to compress cached KV tensors before vLLM decodes from them.
+        These implementations
         translate the algorithm into practical serving-system components spanning GPU
         kernels, KV-memory management, request scheduling, and distributed inference.
       </p>
@@ -300,8 +303,8 @@
         <div class="impact-item">
           <strong>Production-oriented integrations</strong>
           <p>
-            Optimized implementations for vLLM and SGLang, plus an LMCache-compatible
-            example for integrating R-KV with external KV-cache management workflows.
+            Optimized implementations for vLLM and SGLang, plus an official LMCache
+            integration for applying R-KV token dropping to externally managed KV caches.
           </p>
         </div>
 
@@ -328,6 +331,16 @@
             memory pressure, concurrency, and multi-GPU scaling under realistic serving workloads.
           </p>
         </div>
+
+        <div class="impact-item" style="grid-column: 1 / -1;">
+          <strong>LMCache collaboration</strong>
+          <p>
+            R-KV is integrated into LMCache’s upstream token-dropping examples,
+            which ship the reference R-KV scorer plus three cheaper variants of its O(n²)
+            redundancy term: exact CPU, exact tiled GPU, and a buffered approximation with
+            ~96% token agreement.
+          </p>
+        </div>
       </div>
 
       <div class="impact-links" aria-label="Open-source implementation links">
@@ -336,6 +349,8 @@
         <a href="https://github.com/Zefan-Cai/R-KV/tree/main/vLLM" target="_blank" rel="noopener noreferrer">vLLM implementation</a>
         <span class="pipe">|</span>
         <a href="https://github.com/Zefan-Cai/R-KV/tree/main/SGLang" target="_blank" rel="noopener noreferrer">SGLang implementation</a>
+        <span class="pipe">|</span>
+        <a href="https://github.com/LMCache/LMCache/tree/dev/examples/token_dropping" target="_blank" rel="noopener noreferrer">LMCache integration</a>
       </div>
 
       <hr />
@@ -366,7 +381,7 @@
 
     <footer>
       <p>
-        Last updated: <span class="muted">2026-08-03</span>
+        Last updated: <span class="muted">2026-12-18</span>
       </p>
     </footer>
 

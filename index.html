@@ -96,6 +96,7 @@
       margin-bottom: 0;
     }
     .bio .hl{ color: var(--accent); }
+    .bio a{ color: var(--accent); font-weight: 600; }
     .callout{
       margin: 18px 0 0;
       font-weight: 650;
@@ -272,31 +273,38 @@
       <div>
         <h1>Ke Wan</h1>
         <p class="bio">
-          Hi! I’m a Software Engineer II on the HPC/AI team at Microsoft Azure Core,
-          where I work on large-scale LLM inference and serving systems in production
-          cloud environments. My research focuses on efficient transformer inference,
-          system-aware LLM serving, and multimodal model evaluation. In particular,
-          I study memory-efficient inference techniques such as KV-cache optimization,
-          with the goal of improving scalability, concurrency, and throughput without
-          requiring model retraining.
+          Hi! I’m a Software Engineer II at Microsoft in Los Angeles, working in a
+          full-time research–engineering role on the efficiency, scalability, and
+          cost-effectiveness of large language model inference systems. My research
+          spans efficient LLM inference (especially KV-cache compression), multimodal
+          generative reasoning, and the effects of alignment tuning on generative models.
         </p>
     
         <p class="bio">
-          A central theme of my work is bridging research ideas with practical systems
-          implementations. My research on KV-cache compression has been integrated and
-          optimized across major inference frameworks, including vLLM and SGLang, and
-          adapted to work with LMCache-based serving workflows. These implementations
-          span algorithm design, GPU-kernel optimization, memory management, scheduling,
-          and distributed inference across tensor and data parallel settings.
+          A central theme of my work is bridging research ideas with practical serving
+          systems. At Microsoft, I bring state-of-the-art inference methods into production
+          serving environments and benchmark Qwen MoE models from 30B to 235B parameters
+          across TP/DP/EP/PP configurations; optimizations I implemented delivered roughly
+          3–6× higher throughput in evaluated systems. I also lead the systems work on
+          <a href="papers/r-kv.html">R-KV</a>, our redundancy-aware KV-cache compression
+          method, in vLLM and SGLang, and contributed its token-dropping integration and
+          benchmarks to <a href="https://github.com/LMCache/LMCache/tree/dev/examples/token_dropping" target="_blank" rel="noopener">LMCache</a>.
+        </p>
+    
+        <p class="bio">
+          I collaborate with Prof. Junjie Hu’s group at the University of Wisconsin–Madison
+          and Prof. Benyuan Liu’s group at UMass Lowell; these collaborations have led to
+          papers at NeurIPS, ICLR, EMNLP, TMLR, and ICMLA. Previously, I was a Rotational
+          Engineer at Activision Blizzard, where I conducted machine-learning research on
+          anti-cheat event classification. I received my M.S. in Computer Science from
+          UC San Diego and my B.Eng. in Computer Science from Beijing Jiaotong University.
         </p>
     
         <p class="bio">
           My research has received more than 100 citations, and related open-source
           projects have attracted over 1,200 GitHub stars. I have also completed
-          approximately 45 manuscript reviews for leading journals, including
-          IEEE Transactions on Image Processing and Neural Networks. I am broadly
-          interested in developing reliable, scalable, and empirically grounded methods
-          for evaluating and serving modern generative models.
+          52 manuscript reviews by direct editorial invitation for
+          IEEE Transactions on Image Processing and Neural Networks.
         </p>
             
 
@@ -398,6 +406,30 @@
             <p class="authors">Yiqin He, Qilei Chen, <strong>Ke Wan</strong>, Alimire Nabijiang, Yu Cao, Benyuan Liu</p>
             <p class="venue">
               2025 International Conference on Machine Learning and Applications (ICMLA 2025) <span class="badge">Oral</span>
+            </p>
+          </article>
+
+          <article class="pub">
+            <p class="title">
+              <a href="papers/mmgr.html" rel="noopener">
+                MMGR: Multi-Modal Generative Reasoning Benchmark and Evaluation
+              </a>
+            </p>
+            <p class="authors">Zefan Cai, Haoyi Qiu, Tianyi Ma, Haozhe Zhao, Gengze Zhou, Tingting Liao, Xinyan Velocity Yu, Kung-Hsiang Huang, <strong>Ke Wan</strong>, Shawn Lin, Parisa Kordjamshidi, Minjia Zhang, Wen Xiao, Jiuxiang Gu, Nanyun Peng, Junjie Hu</p>
+            <p class="venue">
+              Empirical Methods in Natural Language Processing (EMNLP 2026) <span class="badge">Main</span>
+            </p>
+          </article>
+
+          <article class="pub">
+            <p class="title">
+              <a href="papers/loopback-transformer.html" rel="noopener">
+                Loopback Transformer: Towards a Unified View of Residual Looped Transformers
+              </a>
+            </p>
+            <p class="authors">Xuan Ouyang, Zefan Cai, Chenlong Zhang, Cheng Luo, <strong>Ke Wan</strong>, Junjie Hu</p>
+            <p class="venue">
+              International Conference on Learning Representations (ICLR 2027) <span class="badge">Accepted</span>
             </p>
           </article>
       

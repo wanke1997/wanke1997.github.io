@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Loopback Transformer — Ke Wan</title>
+  <meta name="description" content="Loopback Transformer: Towards a Unified View of Residual Looped Transformers (ICLR 2027)." />
+
+  <!-- Scholar-friendly citation metadata (one paper per page) -->
+  <meta name="citation_title" content="Loopback Transformer: Towards a Unified View of Residual Looped Transformers" />
+
+  <!-- Repeat citation_author once per author -->
+  <meta name="citation_author" content="Xuan Ouyang" />
+  <meta name="citation_author" content="Zefan Cai" />
+  <meta name="citation_author" content="Chenlong Zhang" />
+  <meta name="citation_author" content="Cheng Luo" />
+  <meta name="citation_author" content="Ke Wan" />
+  <meta name="citation_author" content="Junjie Hu" />
+
+  <!-- Submitted to arXiv on 2026/11/04 -->
+  <meta name="citation_publication_date" content="2026/11/04" />
+
+  <!-- Stable PDF (arXiv until the ICLR 2027 version is released) -->
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2611.07226" />
+  <meta name="citation_arxiv_id" content="2611.07226" />
+
+  <!-- Optional extras (safe to include) -->
+  <meta name="citation_conference_title" content="International Conference on Learning Representations (ICLR 2027)" />
+  <link rel="canonical" href="https://wanke1997.github.io/papers/loopback-transformer.html" />
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --fg:#121212;
+      --muted:#5b5b5b;
+      --line:#e6e6e6;
+      --accent:#9a6b2f;
+      --max: 860px;
+      --radius: 14px;
+      --shadow: 0 10px 25px rgba(0,0,0,.06);
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.55;
+    }
+    a{ color: inherit; text-decoration: none; }
+    a:hover{ text-decoration: underline; text-underline-offset: 3px; }
+    .wrap{
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 42px 18px 70px;
+    }
+    header{ margin-bottom: 20px; }
+    .topbar{
+      display:flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .crumb a{ color: var(--muted); font-size: 14px; }
+    .tag{
+      font-size: 12px;
+      color: #fff;
+      background: var(--accent);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    h1{
+      margin: 0 0 10px;
+      font-size: 34px;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .authors{
+      margin: 0 0 6px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .venue{
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      font-style: italic;
+    }
+    hr{
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 22px 0;
+    }
+    .card{
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 14px;
+      box-shadow: var(--shadow);
+      background: #fff;
+    }
+    .links{
+      display:flex;
+      flex-wrap:wrap;
+      gap: 10px;
+      align-items:center;
+      color: var(--accent);
+      font-size: 14px;
+      margin-top: 8px;
+    }
+    .links a{ color: var(--accent); font-weight: 650; }
+    .pipe{ color:#c9b39a; }
+    .muted{ color: var(--muted); }
+    .abstract{ margin: 0; font-size: 15px; }
+    .bib{
+      margin-top: 10px;
+      background: #fafafa;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    /* Citing papers */
+    .citing{
+      display:flex;
+      flex-direction:column;
+      gap: 10px;
+      max-width: 92ch;
+    }
+    details{
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      background: #fff;
+    }
+    summary{
+      cursor:pointer;
+      font-weight: 700;
+      list-style: none;
+    }
+    summary::-webkit-details-marker{ display:none; }
+    .details-meta{
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .cite-item{
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line);
+      color: var(--fg);
+      font-size: 14px;
+    }
+    .cite-item .cite-title{ font-weight: 700; }
+    .cite-item .cite-links{
+      margin-top: 4px;
+      display:flex;
+      flex-wrap:wrap;
+      gap: 10px;
+      color: var(--accent);
+    }
+    .cite-item .cite-links a{
+      color: var(--accent);
+      font-weight: 650;
+    }
+
+    footer{ margin-top: 28px; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <header>
+      <div class="topbar">
+        <div class="crumb">
+          <a href="../index.html">← Back to homepage</a>
+        </div>
+        <div class="tag">ICLR 2027</div>
+      </div>
+
+      <h1>Loopback Transformer: Towards a Unified View of Residual Looped Transformers</h1>
+      <p class="authors">
+        Xuan Ouyang, Zefan Cai, Chenlong Zhang, Cheng Luo, <strong>Ke Wan</strong>, Junjie Hu
+      </p>
+      <p class="venue">International Conference on Learning Representations (ICLR 2027), Accepted</p>
+
+      <div class="links" aria-label="Links">
+        <a href="https://arxiv.org/abs/2611.07226" target="_blank" rel="noopener">arXiv</a>
+        <span class="pipe">|</span>
+        <a href="https://arxiv.org/pdf/2611.07226" target="_blank" rel="noopener">PDF</a>
+        <span class="pipe">|</span>
+        <a href="https://openreview.net/forum?id=ncTSNdin7N" target="_blank" rel="noopener">OpenReview</a>
+        <span class="pipe">|</span>
+        <a href="https://github.com/yancyou/Loopback" target="_blank" rel="noopener">Code</a>
+        <span class="pipe">|</span>
+        <a href="https://yancyou.github.io/Loopback_page/" target="_blank" rel="noopener">Project Page</a>
+      </div>
+    </header>
+
+    <hr />
+
+    <main class="card">
+      <h2 style="margin:0 0 10px; font-size:18px; letter-spacing:-0.01em;">Abstract</h2>
+      <p class="abstract">
+        Looped Transformers reduce parameter count by repeatedly applying shared blocks, but parameter sharing alone does not determine how the results of repeated computation are reused. We take the depth-memory view of residual connections and analyze which representation is stored after each block application and how later reads weight it. A full block output contains both its input and its new update, so weighting that output also reweights the history already carried by the input. Reading individual updates instead, with the shared stack's input kept on a separate path, gives separate controls over input strength, total update weight, and allocation across updates. The Loopback Transformer implements these controls: geometric decay sets the total update weight and supplies a recency prior, and attention learns how to allocate that weight. On ClimbMix, Loopback reaches lower validation loss than standard Transformer baselines with 40-75% of their Transformer parameters (excluding token embeddings and the output head) at reference scales from 191M to 3B, with training tokens and executed depth matched. It also has higher mean accuracy over thirteen downstream tasks at 1.4B and 3B. At 191M, 374M, and 778M, it has the lowest validation loss and the highest thirteen-task mean among the standard Transformer and seven looped residual designs.
+      </p>
+
+      <hr />
+
+      <h2 style="margin:0 0 10px; font-size:18px; letter-spacing:-0.01em;">BibTeX</h2>
+      <div class="bib">
+        @misc{ouyang2026loopbacktransformerunifiedview,
+          title={Loopback Transformer: Towards a Unified View of Residual Looped Transformers},
+          author={Xuan Ouyang and Zefan Cai and Chenlong Zhang and Cheng Luo and Ke Wan and Junjie Hu},
+          year={2026},
+          eprint={2611.07226},
+          archivePrefix={arXiv},
+          primaryClass={cs.LG},
+          url={https://arxiv.org/abs/2611.07226}
+        }
+      </div>
+      <p class="muted" style="margin:10px 0 0; font-size:13px;">The ICLR 2027 proceedings version has not been released yet; the BibTeX above refers to the arXiv version.</p>
+    </main>
+
+    <hr />
+
+    <footer>
+      <p>Last updated: <span class="muted">2026-12-18</span></p>
+    </footer>
+
+  </div>
+</body>
+</html>

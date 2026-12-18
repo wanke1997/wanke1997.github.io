@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MMGR — Ke Wan</title>
+  <meta name="description" content="MMGR: Multi-Modal Generative Reasoning Benchmark and Evaluation (EMNLP 2026 Main Conference)." />
+
+  <!-- Scholar-friendly citation metadata (one paper per page) -->
+  <meta name="citation_title" content="MMGR: Multi-Modal Generative Reasoning Benchmark and Evaluation" />
+
+  <!-- Repeat citation_author once per author -->
+  <meta name="citation_author" content="Zefan Cai" />
+  <meta name="citation_author" content="Haoyi Qiu" />
+  <meta name="citation_author" content="Tianyi Ma" />
+  <meta name="citation_author" content="Haozhe Zhao" />
+  <meta name="citation_author" content="Gengze Zhou" />
+  <meta name="citation_author" content="Tingting Liao" />
+  <meta name="citation_author" content="Xinyan Velocity Yu" />
+  <meta name="citation_author" content="Kung-Hsiang Huang" />
+  <meta name="citation_author" content="Ke Wan" />
+  <meta name="citation_author" content="Shawn Lin" />
+  <meta name="citation_author" content="Parisa Kordjamshidi" />
+  <meta name="citation_author" content="Minjia Zhang" />
+  <meta name="citation_author" content="Wen Xiao" />
+  <meta name="citation_author" content="Jiuxiang Gu" />
+  <meta name="citation_author" content="Nanyun Peng" />
+  <meta name="citation_author" content="Junjie Hu" />
+
+  <!-- EMNLP 2026 proceedings (October 2026) -->
+  <meta name="citation_publication_date" content="2026/10" />
+
+  <!-- Stable PDF -->
+  <meta name="citation_pdf_url" content="https://aclanthology.org/2026.emnlp-main.1166.pdf" />
+  <meta name="citation_arxiv_id" content="2512.14691" />
+
+  <!-- Optional extras (safe to include) -->
+  <meta name="citation_conference_title" content="Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing (EMNLP 2026)" />
+  <meta name="citation_firstpage" content="26668" />
+  <meta name="citation_lastpage" content="26751" />
+  <meta name="citation_doi" content="10.18653/2026.emnlp-main.1166" />
+  <link rel="canonical" href="https://wanke1997.github.io/papers/mmgr.html" />
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --fg:#121212;
+      --muted:#5b5b5b;
+      --line:#e6e6e6;
+      --accent:#9a6b2f;
+      --max: 860px;
+      --radius: 14px;
+      --shadow: 0 10px 25px rgba(0,0,0,.06);
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.55;
+    }
+    a{ color: inherit; text-decoration: none; }
+    a:hover{ text-decoration: underline; text-underline-offset: 3px; }
+    .wrap{
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 42px 18px 70px;
+    }
+    header{ margin-bottom: 20px; }
+    .topbar{
+      display:flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .crumb a{ color: var(--muted); font-size: 14px; }
+    .tag{
+      font-size: 12px;
+      color: #fff;
+      background: var(--accent);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    h1{
+      margin: 0 0 10px;
+      font-size: 34px;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .authors{
+      margin: 0 0 6px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .venue{
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      font-style: italic;
+    }
+    hr{
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 22px 0;
+    }
+    .card{
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 14px;
+      box-shadow: var(--shadow);
+      background: #fff;
+    }
+    .links{
+      display:flex;
+      flex-wrap:wrap;
+      gap: 10px;
+      align-items:center;
+      color: var(--accent);
+      font-size: 14px;
+      margin-top: 8px;
+    }
+    .links a{ color: var(--accent); font-weight: 650; }
+    .pipe{ color:#c9b39a; }
+    .muted{ color: var(--muted); }
+    .abstract{ margin: 0; font-size: 15px; }
+    .bib{
+      margin-top: 10px;
+      background: #fafafa;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    /* Citing papers */
+    .citing{
+      display:flex;
+      flex-direction:column;
+      gap: 10px;
+      max-width: 92ch;
+    }
+    details{
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      background: #fff;
+    }
+    summary{
+      cursor:pointer;
+      font-weight: 700;
+      list-style: none;
+    }
+    summary::-webkit-details-marker{ display:none; }
+    .details-meta{
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .cite-item{
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line);
+      color: var(--fg);
+      font-size: 14px;
+    }
+    .cite-item .cite-title{ font-weight: 700; }
+    .cite-item .cite-links{
+      margin-top: 4px;
+      display:flex;
+      flex-wrap:wrap;
+      gap: 10px;
+      color: var(--accent);
+    }
+    .cite-item .cite-links a{
+      color: var(--accent);
+      font-weight: 650;
+    }
+
+    footer{ margin-top: 28px; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <header>
+      <div class="topbar">
+        <div class="crumb">
+          <a href="../index.html">← Back to homepage</a>
+        </div>
+        <div class="tag">EMNLP 2026</div>
+      </div>
+
+      <h1>MMGR: Multi-Modal Generative Reasoning Benchmark and Evaluation</h1>
+      <p class="authors">
+        Zefan Cai, Haoyi Qiu, Tianyi Ma, Haozhe Zhao, Gengze Zhou, Tingting Liao, Xinyan Velocity Yu, Kung-Hsiang Huang, <strong>Ke Wan</strong>, Shawn Lin, Parisa Kordjamshidi, Minjia Zhang, Wen Xiao, Jiuxiang Gu, Nanyun Peng, Junjie Hu
+      </p>
+      <p class="venue">Main Conference on Empirical Methods in Natural Language Processing (EMNLP 2026)</p>
+
+      <div class="links" aria-label="Links">
+        <a href="https://aclanthology.org/2026.emnlp-main.1166/" target="_blank" rel="noopener">ACL Anthology</a>
+        <span class="pipe">|</span>
+        <a href="https://aclanthology.org/2026.emnlp-main.1166.pdf" target="_blank" rel="noopener">PDF</a>
+        <span class="pipe">|</span>
+        <a href="https://arxiv.org/abs/2512.14691" target="_blank" rel="noopener">arXiv</a>
+        <span class="pipe">|</span>
+        <a href="https://github.com/Zefan-Cai/MMGR" target="_blank" rel="noopener">Code</a>
+      </div>
+    </header>
+
+    <hr />
+
+    <main class="card">
+      <h2 style="margin:0 0 10px; font-size:18px; letter-spacing:-0.01em;">Abstract</h2>
+      <p class="abstract">
+        Modern multimodal generative models can synthesize visually compelling images and videos, but it remains unclear whether this visual fluency reflects genuine reasoning: when prompted to generate a solution, can a model preserve the physical, logical, spatial, and temporal constraints a task requires, or does it merely produce plausible-looking media? To answer this question, we introduce MMGR (Multi-Modal Generative Reasoning Benchmark and Evaluation), a benchmark for evaluating generative reasoning across video, image, and language-based systems. MMGR covers 10 tasks from three domains (Abstract Reasoning, Embodied Navigation, and Physical Commonsense) and probes five reasoning abilities: Physical, Logical, 2D Spatial, 3D Spatial, and Temporal. Its evaluation emphasizes answer-verifiable tasks and, for video generation, process-aware chain-of-frame reasoning, where intermediate frames must form valid steps toward the target outcome rather than visually smooth but incorrect transitions. Evaluating state-of-the-art video generators, image generators, and LLM/VLM baselines reveals a sharp gap between visual quality and reasoning correctness: video models perform best on Physical Commonsense, but remain weak on symbolic tasks such as Sudoku, ARC, and Math, and brittle in cross-view embodied navigation. Image generators often outperform video generators on embodied navigation despite lacking temporal outputs, showing that longer visual generation does not automatically yield stronger reasoning. MMGR reframes evaluation of multimodal generation from whether outputs look realistic to whether they solve the underlying reasoning problem.
+      </p>
+
+      <hr />
+
+      <h2 style="margin:0 0 10px; font-size:18px; letter-spacing:-0.01em;">BibTeX</h2>
+      <div class="bib">
+        @inproceedings{cai-etal-2026-mmgr,
+          title = "{MMGR}: Multi-Modal Generative Reasoning Benchmark and Evaluation",
+          author = "Cai, Zefan and Qiu, Haoyi and Ma, Tianyi and Zhao, Haozhe and Zhou, Gengze and Liao, Tingting and Yu, Xinyan Velocity and Huang, Kung-Hsiang and Wan, Ke and Lin, Shawn and Kordjamshidi, Parisa and Zhang, Minjia and Xiao, Wen and Gu, Jiuxiang and Peng, Nanyun and Hu, Junjie",
+          editor = "Lee, Hung-Yi and Dev, Sunipa and Li, Junyi Jessy and Elliott, Desmond",
+          booktitle = "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing",
+          month = oct,
+          year = "2026",
+          address = "Budapest, Hungary",
+          publisher = "Association for Computational Linguistics",
+          url = "https://aclanthology.org/2026.emnlp-main.1166/",
+          doi = "10.18653/2026.emnlp-main.1166",
+          pages = "26668--26751",
+          ISBN = "979-8-89176-459-0"
+        }
+      </div>
+    </main>
+
+    <hr />
+
+    <footer>
+      <p>Last updated: <span class="muted">2026-12-18</span></p>
+    </footer>
+
+  </div>
+</body>
+</html>
