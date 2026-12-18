@@ -3,19 +3,39 @@
 
   <url>
     <loc>https://wanke1997.github.io/</loc>
+    <lastmod>2026-12-18</lastmod>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://wanke1997.github.io/CV_KeWan.pdf</loc>
+    <loc>https://wanke1997.github.io/CV-Ke_Wan.pdf</loc>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://wanke1997.github.io/papers/r-kv.html</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
+
   <url>
     <loc>https://wanke1997.github.io/papers/video-bias.html</loc>
+    <lastmod>2026-08-03</lastmod>
+  </url>
+
+  <url>
+    <loc>https://wanke1997.github.io/papers/bowel-prep-test.html</loc>
+    <lastmod>2026-08-03</lastmod>
+  </url>
+
+  <url>
+    <loc>https://wanke1997.github.io/papers/mmgr.html</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+
+  <url>
+    <loc>https://wanke1997.github.io/papers/loopback-transformer.html</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
 
 </urlset>
